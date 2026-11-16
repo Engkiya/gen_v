@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 06 Javascript - Percabangan</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px auto; 
+            max-width: 800px;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        h2 { text-align: center; color: #333; }
+        .task { 
+            background: #fff;
+            margin-bottom: 20px; 
+            padding: 20px; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        h3 { margin-top: 0; color: #444; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+        input { 
+            margin-bottom: 10px; 
+            padding: 8px; 
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button { 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover { background-color: #0056b3; }
+        .result { 
+            font-weight: bold; 
+            color: #d9534f; 
+            margin-top: 10px; 
+            padding: 10px;
+            background-color: #fdf7f7;
+            border-left: 4px solid #d9534f;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>Latihan Mandiri (Percabangan) - tugas06_js</h2>
+
+    <div class="task">
+        <h3>1. Cek Bilangan (Positif, Negatif, Nol)</h3>
+        <input type="number" id="input1" placeholder="Masukkan angka">
+        <br>
+        <button onclick="cekBilangan()">Cek Bilangan</button>
+        <div id="hasil1" class="result"></div>
+    </div>
+
+    <div class="task">
+        <h3>2. Bilangan Terbesar dari 3 Angka</h3>
+        <input type="number" id="input2a" placeholder="Angka 1">
+        <input type="number" id="input2b" placeholder="Angka 2">
+        <input type="number" id="input2c" placeholder="Angka 3">
+        <br>
+        <button onclick="cekTerbesar()">Cari Terbesar</button>
+        <div id="hasil2" class="result"></div>
+    </div>
+
+    <div class="task">
+        <h3>3. Konversi Nilai ke Predikat (A-D)</h3>
+        <input type="number" id="input3" placeholder="Masukkan nilai (cth: 85)">
+        <br>
+        <button onclick="cekPredikat()">Konversi Nilai</button>
+        <div id="hasil3" class="result"></div>
+    </div>
+
+    <div class="task">
+        <h3>4. Nama Hari (Switch Case)</h3>
+        <input type="number" id="input4" placeholder="Masukkan angka (1-7)">
+        <br>
+        <button onclick="cekHari()">Tampilkan Hari</button>
+        <div id="hasil4" class="result"></div>
+    </div>
+
+    <script>
+        // Fungsi pembantu untuk menampilkan hasil
+        function showResult(id, text) {
+            const el = document.getElementById(id);
+            el.innerText = text;
+            el.style.display = "block";
+        }
+
+        // 1. Cek bilangan (If-Else)
+        function cekBilangan() {
+            let num = parseFloat(document.getElementById("input1").value);
+            let hasil = "";
+            if (isNaN(num)) {
+                hasil = "Harap masukkan angka!";
+            } else if (num > 0) {
+                hasil = "Bilangan Positif";
+            } else if (num < 0) {
+                hasil = "Bilangan Negatif";
+            } else {
+                hasil = "Bilangan Nol";
+            }
+            showResult("hasil1", hasil);
+        }
+
+        // 2. Cek terbesar (If-Else)
+        function cekTerbesar() {
+            let a = parseFloat(document.getElementById("input2a").value);
+            let b = parseFloat(document.getElementById("input2b").value);
+            let c = parseFloat(document.getElementById("input2c").value);
+            let hasil = "";
+            
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                hasil = "Harap masukkan ketiga angka!";
+            } else {
+                let max = a;
+                if (b > max) max = b;
+                if (c > max) max = c;
+                hasil = "Bilangan terbesar adalah: " + max;
+            }
+            showResult("hasil2", hasil);
+        }
+
+        // 3. Konversi Predikat (If-Else)
+        function cekPredikat() {
+            let nilai = parseFloat(document.getElementById("input3").value);
+            let hasil = "";
+            
+            if (isNaN(nilai)) {
+                hasil = "Harap masukkan nilai angka!";
+            } else if (nilai >= 85) {
+                hasil = "Predikat: A";
+            } else if (nilai >= 70) {
+                hasil = "Predikat: B";
+            } else if (nilai >= 55) {
+                hasil = "Predikat: C";
+            } else if (nilai >= 0) {
+                hasil = "Predikat: D";
+            } else {
+                hasil = "Nilai tidak valid!";
+            }
+            showResult("hasil3", hasil);
+        }
+
+        // 4. Nama Hari (Switch)
+        function cekHari() {
+            let angka = parseInt(document.getElementById("input4").value);
+            let hasil = "";
+            
+            switch(angka) {
+                case 1: hasil = "Senin"; break;
+                case 2: hasil = "Selasa"; break;
+                case 3: hasil = "Rabu"; break;
+                case 4: hasil = "Kamis"; break;
+                case 5: hasil = "Jumat"; break;
+                case 6: hasil = "Sabtu"; break;
+                case 7: hasil = "Minggu"; break;
+                default: hasil = "Angka tidak valid! Masukkan angka antara 1 sampai 7.";
+            }
+            showResult("hasil4", hasil);
+        }
+    </script>
+</body>
+</html>
