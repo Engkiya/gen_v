@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas 05 JS — Perulangan</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 3rem 1.25rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    pre {
+      background: #f4f4f5;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.825rem;
+      color: var(--accent);
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">PeTIK Jombang &bull; JavaScript Dasar</div>
+      <h1>Tugas 05 &mdash; Perulangan (for &amp; while)</h1>
+      <p class="subtitle">Buka Developer Tools (F12 &rarr; Console) untuk melihat output asli di console.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>1. Deret Angka (for loop)</h2>
+        <p>Angka 1&ndash;10 dan hitung mundur 5&ndash;1.</p>
+        <pre id="output-for"></pre>
+      </article>
+
+      <article class="card">
+        <h2>2. Akumulasi Angka (while loop)</h2>
+        <p>Penjumlahan beruntun 1 + 2 + 3 + 4 + 5.</p>
+        <pre id="output-while"></pre>
+      </article>
+    </section>
+
+    <footer>
+      <span>M. Azkiya</span>
+      <span>tugas05_js.html</span>
+    </footer>
+  </main>
+
+  <script>
+    const logFor = [];
+    const logWhile = [];
+
+    // ==========================================
+    // 1. Mencetak Deret Angka Berurutan (for loop)
+    // ==========================================
+    console.log("=== 1. Deret Angka 1 - 10 ===");
+    for (let i = 1; i <= 10; i++) {
+      console.log(i);
+      logFor.push(i);
+    }
+
+    console.log("=== Hitung Mundur 5 - 1 ===");
+    for (let j = 5; j >= 1; j--) {
+      console.log(j);
+      logFor.push(j);
+    }
+    console.log("Mulai!");
+    logFor.push("Mulai!");
+
+    // ==============================================
+    // 2. Menghitung Total Akumulasi Angka (while loop)
+    // ==============================================
+    console.log("=== 2. Total Akumulasi Angka ===");
+    let angka = 1;
+    let total = 0;
+
+    while (angka <= 5) {
+      total += angka;
+      angka++;
+    }
+
+    console.log("Total akumulasi (1 s/d 5):", total);
+    logWhile.push(`Total akhir: ${total}`);
+
+    // Render ringkasan ke halaman
+    document.getElementById("output-for").textContent = logFor.join("\n");
+    document.getElementById("output-while").textContent = logWhile.join("\n");
+  </script>
+</body>
+</html>
